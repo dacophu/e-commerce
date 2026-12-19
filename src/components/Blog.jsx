@@ -1,18 +1,27 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 const Blog = () => {
 	const [blogs, setBlogs] = useState();
 	const [loading, setLoading] = useState(true);
 
+	const [currentPage, setCurrentPage] = useState(1);
+	const [data, setData] = useState();
+
 	useEffect(() => {
 		fetchData();
-	}, []);
+	}, [currentPage]);
 
 	const fetchData = async () => {
-		const response = await axios.get("http://127.0.0.1:8000/api/blog");
+		console.log(currentPage);
+		const response = await axios.get(
+			"http://127.0.0.1:8000/api/blog?page=" + currentPage,
+		);
 		console.log(response.data.data);
-		setBlogs(response.data.data);
+		setData(response.data.data);
+		setBlogs(response.data.data.data);
+		setCurrentPage(response.data.data.current_page);
 		setLoading(false);
 	};
 
@@ -20,7 +29,7 @@ const Blog = () => {
 		return blogs.map((item) => {
 			const imagePath = "http://127.0.0.1:8000/upload/blog/" + item.image;
 			return (
-				<div className="single-blog-post">
+				<div className="single-blog-post" key={item.id}>
 					<h3>{item.title}</h3>
 					<div className="post-meta">
 						<ul>
@@ -56,16 +65,46 @@ const Blog = () => {
 						<img src={imagePath} alt="" />
 					</a>
 					<div dangerouslySetInnerHTML={{ __html: item.content }} />
-					<a className="btn btn-primary" href>
+					<Link to={`/blog/${item.id}`} className="btn btn-primary">
 						Read More
-					</a>
+					</Link>
 				</div>
+			);
+		});
+	};
+
+	const renderPagination = () => {
+		console.log(currentPage);
+		let pages = [];
+		switch (currentPage) {
+			case 1:
+				pages = [currentPage, currentPage + 1, currentPage + 2];
+				break;
+			case data.last_page:
+				pages = [currentPage - 2, currentPage - 1, currentPage];
+				break;
+			default:
+				pages = [currentPage - 1, currentPage, currentPage + 1];
+				break;
+		}
+		return pages.map((item) => {
+			return (
+				<li>
+					<a
+						href
+						onClick={() => setCurrentPage(item)}
+						className={item == currentPage ? "active" : ""}
+					>
+						{item}
+					</a>
+				</li>
 			);
 		});
 	};
 
 	return (
 		<div>
+			{console.log(123)}
 			{loading ? (
 				"isLoading"
 			) : (
@@ -338,19 +377,9 @@ const Blog = () => {
 									{renderBlogs()}
 									<div className="pagination-area">
 										<ul className="pagination">
+											{renderPagination()}
 											<li>
-												<a href className="active">
-													1
-												</a>
-											</li>
-											<li>
-												<a href>2</a>
-											</li>
-											<li>
-												<a href>3</a>
-											</li>
-											<li>
-												<a href>
+												<a href onClick={() => setCurrentPage(data.last_page)}>
 													<i className="fa fa-angle-double-right" />
 												</a>
 											</li>
