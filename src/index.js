@@ -1,14 +1,33 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./index.css";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals";
+import Home from "./components/Home";
+import Account from "./components/Account";
+import Login from "./components/Login";
+import Cart from "./components/Cart";
+import Blog from "./components/Blog";
+import BlogDetail from "./components/BlogDetail";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+	<React.StrictMode>
+		<BrowserRouter>
+			<App>
+				<Routes>
+					<Route index path="/" element={<Home />} />
+					<Route path="/account" element={<Account />} />
+					<Route path="/login" element={<Login />} />
+					<Route path="/cart" element={<Cart />} />
+					<Route path="/blog" element={<Blog />} />
+					<Route path="/blog/:id" element={<BlogDetail />} />
+				</Routes>
+			</App>
+		</BrowserRouter>
+	</React.StrictMode>,
 );
 
 // If you want to start measuring performance in your app, pass a function
