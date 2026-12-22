@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import FormError from "./FormError";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+	const navigate = useNavigate();
 	const [inputs, setInputs] = useState({
 		email: "",
 		pass: "",
@@ -31,7 +34,17 @@ const Login = () => {
 		if (!flag) {
 			setErrors(errorsSubmit);
 		} else {
-			setErrors("");
+			const data = {
+				email: inputs.email,
+				password: inputs.pass,
+			};
+			axios
+				.post("http://127.0.0.1:8000/api/member/login", data)
+				.then((res) => console.log(res))
+				.then((res) => {
+					navigate("/");
+				})
+				.catch((error) => console.log(error));
 		}
 	};
 

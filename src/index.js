@@ -4,12 +4,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
-import Home from "./components/Home";
+import Home from "./components/Home/Home";
 import Account from "./components/Account";
-import Login from "./components/Login";
+import Login from "./components/Member/Login";
+import Register from "./components/Member/Register";
 import Cart from "./components/Cart";
-import Blog from "./components/Blog";
-import BlogDetail from "./components/BlogDetail";
+import Blog from "./components/Blog/Blog";
+import BlogDetail from "./components/Blog/BlogDetail";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -21,6 +22,7 @@ root.render(
 					<Route index path="/" element={<Home />} />
 					<Route path="/account" element={<Account />} />
 					<Route path="/login" element={<Login />} />
+					<Route path="/register" element={<Register />} />
 					<Route path="/cart" element={<Cart />} />
 					<Route path="/blog" element={<Blog />} />
 					<Route path="/blog/:id" element={<BlogDetail />} />
