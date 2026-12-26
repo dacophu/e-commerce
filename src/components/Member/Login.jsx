@@ -40,8 +40,10 @@ const Login = () => {
 			};
 			axios
 				.post("http://127.0.0.1:8000/api/member/login", data)
-				.then((res) => console.log(res))
 				.then((res) => {
+					console.log(res);
+					localStorage.setItem("token", JSON.stringify(res.data.token));
+					localStorage.setItem("auth", JSON.stringify(res.data.auth));
 					navigate("/");
 				})
 				.catch((error) => console.log(error));

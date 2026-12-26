@@ -1,5 +1,11 @@
 import { Link } from "react-router";
 const Header = () => {
+	const user = localStorage.getItem("auth");
+	const isLogin = user != null;
+	console.log(isLogin);
+	const handleLogout = () => {
+		localStorage.removeItem("auth");
+	};
 	return (
 		<header id="header">
 			{/*header*/}
@@ -131,9 +137,15 @@ const Header = () => {
 										</Link>
 									</li>
 									<li>
-										<Link to="/login">
-											<i className="fa fa-lock" /> Login
-										</Link>
+										{!isLogin ? (
+											<Link to="/login">
+												<i className="fa fa-lock" /> Login
+											</Link>
+										) : (
+											<a onClick={handleLogout}>
+												<i className="fa fa-lock" /> Logout
+											</a>
+										)}
 									</li>
 								</ul>
 							</div>
