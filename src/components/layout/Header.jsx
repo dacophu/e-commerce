@@ -1,11 +1,14 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 const Header = () => {
 	const user = localStorage.getItem("auth");
 	const isLogin = user != null;
 	console.log(isLogin);
+	const navigate = useNavigate();
 	const handleLogout = () => {
 		localStorage.removeItem("auth");
+		navigate("/login");
 	};
+
 	return (
 		<header id="header">
 			{/*header*/}
