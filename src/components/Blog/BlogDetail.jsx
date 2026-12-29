@@ -2,11 +2,19 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import ListComment from "./ListComment";
+import ReplayBox from "./ReplayBox";
 
 const BlogDetail = () => {
 	const params = useParams();
 	const [data, setData] = useState();
 	const [loading, setLoading] = useState(true);
+
+	const [listComment, setListComment] = useState([]);
+
+	const replayComment = (cmt) => {
+		setListComment((prev) => [...prev, cmt]);
+	};
 
 	useEffect(() => {
 		fetchData();
@@ -70,7 +78,6 @@ const BlogDetail = () => {
 
 	return (
 		<div>
-			{console.log(321)}
 			{loading ? (
 				"isLoading"
 			) : (
@@ -380,322 +387,18 @@ const BlogDetail = () => {
 										<img src="images/blog/socials.png" alt="" />
 									</a>
 								</div>
-								{/*/socials-share*/}
-								{/* <div class="media commnets">
-						<a class="pull-left" href="#">
-							<img class="media-object" src="images/blog/man-one.jpg" alt="">
-						</a>
-						<div class="media-body">
-							<h4 class="media-heading">Annie Davis</h4>
-							<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.  Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-							<div class="blog-socials">
-								<ul>
-									<li><a href=""><i class="fa fa-facebook"></i></a></li>
-									<li><a href=""><i class="fa fa-twitter"></i></a></li>
-									<li><a href=""><i class="fa fa-dribbble"></i></a></li>
-									<li><a href=""><i class="fa fa-google-plus"></i></a></li>
-								</ul>
-								<a class="btn btn-primary" href="">Other Posts</a>
-							</div>
-						</div>
-					</div> */}
-								{/*Comments*/}
-								<div className="response-area">
-									<h2>3 RESPONSES</h2>
-									<ul className="media-list">
-										<li className="media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-two.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media second-media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-three.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media second-media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-three.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media second-media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-three.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-four.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media second-media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-three.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media second-media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-three.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-										<li className="media second-media">
-											<a className="pull-left" href="#">
-												<img
-													className="media-object"
-													src="images/blog/man-three.jpg"
-													alt=""
-												/>
-											</a>
-											<div className="media-body">
-												<ul className="sinlge-post-meta">
-													<li>
-														<i className="fa fa-user" />
-														Janis Gallagher
-													</li>
-													<li>
-														<i className="fa fa-clock-o" /> 1:33 pm
-													</li>
-													<li>
-														<i className="fa fa-calendar" /> DEC 5, 2013
-													</li>
-												</ul>
-												<p>
-													Lorem ipsum dolor sit amet, consectetur adipisicing
-													elit, sed do eiusmod tempor incididunt ut labore et
-													dolore magna aliqua. Ut enim ad minim veniam, quis
-													nostrud exercitation ullamco laboris nisi ut aliquip
-													ex ea commodo consequat.
-												</p>
-												<a className="btn btn-primary" href>
-													<i className="fa fa-reply" />
-													Replay
-												</a>
-											</div>
-										</li>
-									</ul>
-								</div>
-								{/*/Response-area*/}
-								<div className="replay-box">
-									<div className="row">
-										<div className="col-sm-12">
-											<h2>Leave a replay</h2>
-											<div className="text-area">
-												<div className="blank-arrow">
-													<label>Your Name</label>
-												</div>
-												<span>*</span>
-												<textarea name="message" rows={11} defaultValue={""} />
-												<a className="btn btn-primary" href>
-													post comment
-												</a>
-											</div>
-										</div>
-									</div>
-								</div>
-								{/*/Repaly Box*/}
+
+								<ListComment
+									id={params.id}
+									listComment={listComment}
+									setListComment={setListComment}
+									replayComment={replayComment}
+								/>
+								<ReplayBox
+									id_blog={params.id}
+									level={0}
+									replayComment={replayComment}
+								/>
 							</div>
 						</div>
 					</div>

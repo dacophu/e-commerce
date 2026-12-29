@@ -11,6 +11,7 @@ import Register from "./components/Member/Register";
 import Cart from "./components/Cart";
 import Blog from "./components/Blog/Blog";
 import BlogDetail from "./components/Blog/BlogDetail";
+import Comment from "./components/Blog/Comment";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
