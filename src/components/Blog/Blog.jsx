@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import Rate from "./Rate";
 
 const Blog = () => {
 	const [blogs, setBlogs] = useState();
@@ -53,13 +54,7 @@ const Blog = () => {
 								})}
 							</li>
 						</ul>
-						<span>
-							<i className="fa fa-star" />
-							<i className="fa fa-star" />
-							<i className="fa fa-star" />
-							<i className="fa fa-star" />
-							<i className="fa fa-star-half-o" />
-						</span>
+						<Rate id={item.id} />
 					</div>
 					<a href>
 						<img src={imagePath} alt="" />

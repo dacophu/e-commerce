@@ -22,7 +22,6 @@ const BlogDetail = () => {
 	}, [params.id]);
 
 	const fetchData = async () => {
-		console.log("fetch blog:", params.id);
 		const response = await axios.get(
 			"http://127.0.0.1:8000/api/blog/" + params.id,
 		);
@@ -33,7 +32,6 @@ const BlogDetail = () => {
 	};
 
 	const renderBlog = () => {
-		console.log("blog:", params.id);
 		return (
 			<div className="single-blog-post">
 				<h3>{data.title}</h3>
@@ -353,7 +351,12 @@ const BlogDetail = () => {
 								</div>
 								{renderBlog()}
 								{/*/blog-post-area*/}
-								<Rate />
+								<div className="rating-area">
+									<ul className="ratings">
+										<li className="rate-this">Rate this item:</li>
+										<Rate id={params.id} />
+									</ul>
+								</div>
 								{/*/rating-area*/}
 								<div className="socials-share">
 									<a href>
