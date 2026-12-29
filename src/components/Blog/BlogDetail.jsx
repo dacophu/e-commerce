@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import ListComment from "./ListComment";
 import ReplayBox from "./ReplayBox";
+import Rate from "./Rate";
 
 const BlogDetail = () => {
 	const params = useParams();
@@ -21,6 +22,7 @@ const BlogDetail = () => {
 	}, [params.id]);
 
 	const fetchData = async () => {
+		console.log("fetch blog:", params.id);
 		const response = await axios.get(
 			"http://127.0.0.1:8000/api/blog/" + params.id,
 		);
@@ -31,6 +33,7 @@ const BlogDetail = () => {
 	};
 
 	const renderBlog = () => {
+		console.log("blog:", params.id);
 		return (
 			<div className="single-blog-post">
 				<h3>{data.title}</h3>
@@ -350,37 +353,7 @@ const BlogDetail = () => {
 								</div>
 								{renderBlog()}
 								{/*/blog-post-area*/}
-								<div className="rating-area">
-									<ul className="ratings">
-										<li className="rate-this">Rate this item:</li>
-										<li>
-											<i className="fa fa-star color" />
-											<i className="fa fa-star color" />
-											<i className="fa fa-star color" />
-											<i className="fa fa-star" />
-											<i className="fa fa-star" />
-										</li>
-										<li className="color">(6 votes)</li>
-									</ul>
-									<ul className="tag">
-										<li>TAG:</li>
-										<li>
-											<a className="color" href>
-												Pink <span>/</span>
-											</a>
-										</li>
-										<li>
-											<a className="color" href>
-												T-Shirt <span>/</span>
-											</a>
-										</li>
-										<li>
-											<a className="color" href>
-												Girls
-											</a>
-										</li>
-									</ul>
-								</div>
+								<Rate />
 								{/*/rating-area*/}
 								<div className="socials-share">
 									<a href>
