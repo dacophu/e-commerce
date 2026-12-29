@@ -10,7 +10,7 @@ const ListComment = (props) => {
 	const [loading, setLoading] = useState(true);
 	useEffect(() => {
 		fetchData();
-	}, []);
+	}, [id_blog]);
 
 	const fetchData = async () => {
 		const response = await axios.get(
