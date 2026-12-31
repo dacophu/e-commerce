@@ -28,6 +28,26 @@ const MyProduct = () => {
 		setProducts(data);
 	};
 
+	const handleDelete = async (e) => {
+		const id = e.target.closest("td").getAttribute("id");
+		const token = JSON.parse(localStorage.getItem("token"));
+
+		const response = await axios.post(
+			"http://127.0.0.1:8000/api/member/delete-product/" + id,
+			{},
+			{
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			},
+		);
+		let data = response.data.data;
+		data.map((product) => (product.hinhanh = JSON.parse(product.hinhanh)));
+		console.log(data);
+
+		setProducts(data);
+	};
+
 	const renderProduct = () => {
 		return products.map((product) => {
 			return (
@@ -49,9 +69,9 @@ const MyProduct = () => {
 					<td className="cart_price">
 						<p>${product.price}</p>
 					</td>
-					<td className="cart_total">
+					<td className="cart_total" id={product.id}>
 						<a>edit</a>
-						<a>delete</a>
+						<a onClick={handleDelete}>delete</a>
 					</td>
 				</tr>
 			);
