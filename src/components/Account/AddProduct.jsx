@@ -140,90 +140,81 @@ const AddProduct = () => {
 	};
 
 	return (
-		<section>
-			<div className="container">
-				<div className="row">
-					<div className="col-sm-3">
-						<LeftSideBar />
-					</div>
-					<div className="col-sm-9">
-						<div className="blog-post-area">
-							<h2 className="title text-center">Create Product</h2>
-							<div className="signup-form">
-								<h2>Create new product</h2>
-								<FormError errors={errors} />
-								<form encType="multipart/form-data" onSubmit={handleSubmit}>
-									<input
-										type="text"
-										name="name"
-										placeholder="Name"
-										onChange={handleInput}
-									/>
-									<input
-										type="number"
-										name="price"
-										placeholder="Price"
-										onChange={handleInput}
-									/>
-									<select
-										name="id_category"
-										className="form-control form-control-line"
-										onChange={handleInput}
-									>
-										{renderCategory()}
-									</select>
-									<select
-										name="id_brand"
-										className="form-control form-control-line"
-										onChange={handleInput}
-									>
-										{renderBrand()}
-									</select>
-									<select name="status" onChange={handleInput}>
-										<option value={0}>New</option>
-										<option value={1}>Sale</option>
-									</select>
-									{inputs.status == 1 && (
-										<div>
-											<input
-												type="number"
-												name="sale"
-												onChange={handleInput}
-												value={inputs.sale}
-											/>
-											<i className="m-r-10 mdi mdi-percent" />
-										</div>
-									)}
-									<input
-										name="company"
-										type="text"
-										placeholder="Company Profile"
-										onChange={handleInput}
-									/>
-									<input
-										type="file"
-										id="files"
-										name="images[]"
-										multiple
-										onChange={handleFile}
-									/>
-									<textarea
-										name="detail"
-										placeholder="Detail"
-										rows={6}
-										defaultValue={""}
-										onChange={handleInput}
-									/>
-									<button type="submit" className="btn btn-default">
-										Add
-									</button>
-								</form>
+		<div className="col-sm-9">
+			<div className="blog-post-area">
+				<h2 className="title text-center">Create Product</h2>
+				<div className="signup-form">
+					<h2>Create new product</h2>
+					<FormError errors={errors} />
+					<form encType="multipart/form-data" onSubmit={handleSubmit}>
+						<input
+							type="text"
+							name="name"
+							placeholder="Name"
+							onChange={handleInput}
+						/>
+						<input
+							type="number"
+							name="price"
+							placeholder="Price"
+							onChange={handleInput}
+						/>
+						<select
+							name="id_category"
+							className="form-control form-control-line"
+							onChange={handleInput}
+						>
+							{renderCategory()}
+						</select>
+						<select
+							name="id_brand"
+							className="form-control form-control-line"
+							onChange={handleInput}
+						>
+							{renderBrand()}
+						</select>
+						<select name="status" onChange={handleInput}>
+							<option value={0}>New</option>
+							<option value={1}>Sale</option>
+						</select>
+						{inputs.status == 1 && (
+							<div>
+								<input
+									type="number"
+									name="sale"
+									onChange={handleInput}
+									value={inputs.sale}
+								/>
+								<i className="m-r-10 mdi mdi-percent" />
 							</div>
-						</div>
-					</div>{" "}
+						)}
+						<input
+							name="company"
+							type="text"
+							placeholder="Company Profile"
+							onChange={handleInput}
+						/>
+						<input
+							type="file"
+							id="files"
+							name="images[]"
+							multiple
+							onChange={handleFile}
+						/>
+						<textarea
+							name="detail"
+							placeholder="Detail"
+							rows={6}
+							defaultValue={""}
+							onChange={handleInput}
+						/>
+						<button type="submit" className="btn btn-default">
+							Add
+						</button>
+					</form>
 				</div>
 			</div>
-		</section>
+		</div>
 	);
 };
 

@@ -59,33 +59,24 @@ const MyProduct = () => {
 	};
 
 	return (
-		<section>
-			<div className="container">
-				<div className="row">
-					<div className="col-sm-3">
-						<LeftSideBar />
-					</div>
-					<div className="col-sm-9">
-						<div className="table-responsive cart_info">
-							<table className="table table-condensed">
-								<thead>
-									<tr className="cart_menu">
-										<td className="image">image</td>
-										<td className="description">name</td>
-										<td className="price">price</td>
-										<td className="total">action</td>
-									</tr>
-								</thead>
-								<tbody>{renderProduct()}</tbody>
-							</table>
-						</div>
-						<Link to={"/account/add-product"} className="btn btn-primary">
-							Add new product
-						</Link>
-					</div>
-				</div>
+		<div className="col-sm-9">
+			<div className="table-responsive cart_info">
+				<table className="table table-condensed">
+					<thead>
+						<tr className="cart_menu">
+							<td className="image">image</td>
+							<td className="description">name</td>
+							<td className="price">price</td>
+							<td className="total">action</td>
+						</tr>
+					</thead>
+					<tbody>{renderProduct()}</tbody>
+				</table>
 			</div>
-		</section>
+			<Link to={"/account/add-product"} className="btn btn-primary">
+				Add new product
+			</Link>
+		</div>
 	);
 };
 
